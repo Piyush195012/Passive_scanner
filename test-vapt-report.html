@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VAPT Report Generator Test</title>
+</head>
+<body>
+    <h1>VAPT Report Generator Test</h1>
+    <p>This is a test page to verify the VAPT report generator works correctly.</p>
+    
+    <script type="module">
+        // Import the VAPT report generator
+        import { buildVaptHtmlReport } from './src/app/utils/vaptReportGenerator.js';
+        
+        // Sample scan data
+        const sampleData = {
+            target: 'example.com',
+            protocol: 'https',
+            timestamp: Date.now(),
+            securityHeaders: [
+                { header: 'X-Frame-Options', present: false, value: null },
+                { header: 'X-Content-Type-Options', present: true, value: 'nosniff' },
+                { header: 'X-XSS-Protection', present: false, value: null },
+                { header: 'Strict-Transport-Security', present: true, value: 'max-age=31536000' }
+            ],
+            robots: {
+                content: 'User-agent: *\nDisallow: /admin/\nDisallow: /private/',
+                status: 'found'
+            },
+            sitemap: {
+                urls: ['/about', '/contact', '/services'],
+                status: 'found'
+            },
+            dns: {
+                A: ['93.184.216.34'],
+                MX: ['mail.example.com'],
+                NS: ['ns1.example.com', 'ns2.example.com']
+            },
+            wayback: {
+                snapshots: 150,
+                first: '2000-01-01',
+                last: '2024-01-01'
+            },
+            certificateTransparency: {
+                certificates: 5,
+                domains: ['example.com', 'www.example.com']
+            }
+        };
+        
+        // Generate the VAPT report
+        try {
+            const reportHtml = buildVaptHtmlReport(sampleData);
+            
+            // Create a download link
+            const downloadLink = document.createElement('a');
+            downloadLink.href = 'data:text/html;charset=utf-8,' + encodeURIComponent(reportHtml);
+            downloadLink.download = 'VAPT_Test_Report.html';
+            downloadLink.textContent = 'Download VAPT Test Report';
+            downloadLink.style.display = 'block';
+            downloadLink.style.margin = '20px';
+            downloadLink.style.padding = '10px';
+            downloadLink.style.backgroundColor = '#007bff';
+            downloadLink.style.color = 'white';
+            downloadLink.style.textDecoration = 'none';
+            downloadLink.style.borderRadius = '5px';
+            
+            document.body.appendChild(downloadLink);
+            
+            console.log('VAPT report generated successfully!');
+            console.log('Report length:', reportHtml.length);
+            
+        } catch (error) {
+            console.error('Error generating VAPT report:', error);
+            document.body.innerHTML += '<p style="color: red;">Error: ' + error.message + '</p>';
+        }
+    </script>
+</body>
+</html>
+

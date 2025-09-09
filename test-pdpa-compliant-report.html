@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDPA Compliant VAPT Report Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .pdpa-badge {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #007bff;
+        }
+        .success {
+            border-left-color: #28a745;
+            background: #d4edda;
+        }
+        .error {
+            border-left-color: #dc3545;
+            background: #f8d7da;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-list li:before {
+            content: "✓ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔒 PDPA Compliant VAPT Report Generator Test</h1>
+    
+    <div class="pdpa-badge">PDPA Compliant Report Generation</div>
+    
+    <div class="test-section">
+        <h2>📋 PDPA Compliance Features</h2>
+        <p>This updated report generator now includes comprehensive PDPA compliance features:</p>
+        <ul class="feature-list">
+            <li>Data Protection Impact Assessment section</li>
+            <li>Data minimization and purpose limitation statements</li>
+            <li>Individual rights and contact information</li>
+            <li>Data breach response procedures</li>
+            <li>Data retention and deletion policies</li>
+            <li>Data Protection Officer contact details</li>
+            <li>PDPA compliance verification on cover page</li>
+            <li>Enhanced confidentiality and data protection notices</li>
+        </ul>
+    </div>
+    
+    <div class="test-section">
+        <h2>🧪 Test 1: Generate PDPA Compliant HTML Report</h2>
+        <p>Generate a complete VAPT report with all PDPA compliance features included.</p>
+        <button onclick="testPDPACompliantReport()">Generate PDPA Compliant Report</button>
+        <div id="pdpa-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📊 Test 2: Generate PDPA Compliant PDF Report</h2>
+        <p>Generate a PDF version of the PDPA compliant report using server-side generation.</p>
+        <button onclick="testPDPACompliantPDF()">Generate PDPA Compliant PDF</button>
+        <div id="pdf-result" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>🔍 Test 3: Verify PDPA Sections</h2>
+        <p>Verify that all required PDPA compliance sections are present in the generated report.</p>
+        <button onclick="verifyPDPASections()">Verify PDPA Sections</button>
+        <div id="verify-result" class="result"></div>
+    </div>
+
+    <script type="module">
+        // Import the updated VAPT report generator
+        import { buildVaptHtmlReport } from './src/app/utils/vaptReportGenerator.js';
+        
+        // Sample scan data for testing
+        const sampleData = {
+            target: 'example.com',
+            protocol: 'https',
+            timestamp: Date.now(),
+            securityHeaders: [
+                { header: 'X-Frame-Options', present: false, value: null },
+                { header: 'X-Content-Type-Options', present: true, value: 'nosniff' },
+                { header: 'X-XSS-Protection', present: false, value: null },
+                { header: 'Strict-Transport-Security', present: true, value: 'max-age=31536000' },
+                { header: 'Content-Security-Policy', present: false, value: null },
+                { header: 'Referrer-Policy', present: false, value: null }
+            ],
+            robots: {
+                content: 'User-agent: *\nDisallow: /admin/\nDisallow: /private/\nDisallow: /test/',
+                status: 'found'
+            },
+            sitemap: {
+                urls: ['/about', '/contact', '/services', '/products', '/support'],
+                status: 'found'
+            },
+            dns: {
+                A: ['93.184.216.34', '93.184.216.35'],
+                MX: ['mail.example.com', 'mail2.example.com'],
+                NS: ['ns1.example.com', 'ns2.example.com', 'ns3.example.com']
+            },
+            wayback: {
+                snapshots: 250,
+                first: '2000-01-01',
+                last: '2024-01-01'
+            },
+            certificateTransparency: {
+                certificates: 8,
+                domains: ['example.com', 'www.example.com', 'api.example.com']
+            }
+        };
+
+        // Test PDPA compliant report generation
+        window.testPDPACompliantReport = function() {
+            const resultDiv = document.getElementById('pdpa-result');
+            resultDiv.innerHTML = 'Generating PDPA compliant report...';
+            
+            try {
+                const html = buildVaptHtmlReport(sampleData);
+                
+                // Create download link
+                const blob = new Blob([html], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'PDPA_Compliant_VAPT_Report.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+                
+                resultDiv.innerHTML = '✅ PDPA compliant HTML report generated successfully! Check your downloads.';
+                resultDiv.className = 'result success';
+            } catch (error) {
+                resultDiv.innerHTML = `❌ Error: ${error.message}`;
+                resultDiv.className = 'result error';
+            }
+        };
+
+        // Test PDPA compliant PDF generation
+        window.testPDPACompliantPDF = async function() {
+            const resultDiv = document.getElementById('pdf-result');
+            resultDiv.innerHTML = 'Generating PDPA compliant PDF report...';
+            
+            try {
+                const html = buildVaptHtmlReport(sampleData);
+                const fileName = 'PDPA_Compliant_VAPT_Report.pdf';
+                
+                const response = await fetch('/api/report/pdf', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ html, fileName })
+                });
+                
+                if (response.ok) {
+                    const pdfBlob = await response.blob();
+                    const url = URL.createObjectURL(pdfBlob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = fileName;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+                    
+                    resultDiv.innerHTML = '✅ PDPA compliant PDF report generated successfully! Check your downloads.';
+                    resultDiv.className = 'result success';
+                } else {
+                    const errorData = await response.json();
+                    resultDiv.innerHTML = `❌ PDF generation failed: ${errorData.error}`;
+                    resultDiv.className = 'result error';
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `❌ Error: ${error.message}`;
+                resultDiv.className = 'result error';
+            }
+        };
+
+        // Verify PDPA sections are present
+        window.verifyPDPASections = function() {
+            const resultDiv = document.getElementById('verify-result');
+            resultDiv.innerHTML = 'Verifying PDPA compliance sections...';
+            
+            try {
+                const html = buildVaptHtmlReport(sampleData);
+                
+                // Check for required PDPA sections
+                const requiredSections = [
+                    'Data Protection Impact Assessment',
+                    'PDPA Compliance',
+                    'Data Protection Officer',
+                    'Individual Rights',
+                    'Data Breach Response',
+                    'Data Retention',
+                    'Data Minimization',
+                    'Purpose Limitation'
+                ];
+                
+                const foundSections = [];
+                const missingSections = [];
+                
+                requiredSections.forEach(section => {
+                    if (html.includes(section)) {
+                        foundSections.push(section);
+                    } else {
+                        missingSections.push(section);
+                    }
+                });
+                
+                let resultHTML = '<h4>PDPA Compliance Verification Results:</h4>';
+                resultHTML += `<p><strong>Found Sections (${foundSections.length}/${requiredSections.length}):</strong></p>`;
+                resultHTML += '<ul>';
+                foundSections.forEach(section => {
+                    resultHTML += `<li style="color: green;">✓ ${section}</li>`;
+                });
+                resultHTML += '</ul>';
+                
+                if (missingSections.length > 0) {
+                    resultHTML += `<p><strong>Missing Sections (${missingSections.length}):</strong></p>`;
+                    resultHTML += '<ul>';
+                    missingSections.forEach(section => {
+                        resultHTML += `<li style="color: red;">✗ ${section}</li>`;
+                    });
+                    resultHTML += '</ul>';
+                }
+                
+                if (missingSections.length === 0) {
+                    resultHTML += '<p style="color: green; font-weight: bold;">🎉 All PDPA compliance sections are present!</p>';
+                    resultDiv.className = 'result success';
+                } else {
+                    resultHTML += '<p style="color: red; font-weight: bold;">⚠️ Some PDPA compliance sections are missing.</p>';
+                    resultDiv.className = 'result error';
+                }
+                
+                resultDiv.innerHTML = resultHTML;
+            } catch (error) {
+                resultDiv.innerHTML = `❌ Error: ${error.message}`;
+                resultDiv.className = 'result error';
+            }
+        };
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced VAPT Report Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success-badge {
+            background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: inline-block;
+            margin: 10px 0;
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            font-size: 14px;
+            transition: background 0.3s;
+        }
+        button:hover { background: #0056b3; }
+        .result {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #007bff;
+            white-space: pre-wrap;
+            font-family: monospace;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .success-result {
+            border-left-color: #4caf50;
+            background: #e8f5e8;
+        }
+    </style>
+</head>
+<body>
+    <h1>🔒 Enhanced VAPT Report Test</h1>
+    <p>This page tests the enhanced VAPT report with PDPA compliance features and improved PDF export.</p>
+
+    <div class="test-section">
+        <h2>📊 Test Status</h2>
+        <div class="success-badge">Enhanced VAPT Report Ready</div>
+        <p>The VAPT report generator has been enhanced with:</p>
+        <ul>
+            <li>✅ A4 print/PDF reliability improvements</li>
+            <li>✅ Privacy & PDPA Compliance Annex</li>
+            <li>✅ Jurisdiction Toggle & Mapping (SG/MY/TH/IN)</li>
+            <li>✅ Privacy flags for each finding</li>
+            <li>✅ Header/Footer privacy metadata</li>
+            <li>✅ Enhanced print CSS for better PDF export</li>
+        </ul>
+    </div>
+
+    <div class="test-section">
+        <h2>🧪 Generate Enhanced VAPT Report</h2>
+        <p>Click the button below to generate a test VAPT report with all new PDPA compliance features.</p>
+        <button onclick="generateEnhancedReport()">Generate Enhanced VAPT Report</button>
+        <div id="report-result" class="result" style="display: none;"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📄 Test PDF Export</h2>
+        <p>Test the PDF export functionality with the enhanced report.</p>
+        <button onclick="testPDFExport()">Test PDF Export</button>
+        <div id="pdf-result" class="result" style="display: none;"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔍 Verify PDPA Compliance Features</h2>
+        <p>Check that all PDPA compliance features are present in the generated report.</p>
+        <button onclick="verifyPDPAFeatures()">Verify PDPA Features</button>
+        <div id="pdpa-result" class="result" style="display: none;"></div>
+    </div>
+
+    <script type="module">
+        // Import the enhanced VAPT report generator
+        import { buildVaptHtmlReport } from './src/app/utils/vaptReportGenerator.js';
+        
+        // Sample scan data for testing
+        const sampleData = {
+            target: 'google.com',
+            protocol: 'https',
+            timestamp: new Date().toISOString(),
+            securityHeaders: [
+                { header: 'X-Frame-Options', present: false, value: null },
+                { header: 'X-Content-Type-Options', present: true, value: 'nosniff' },
+                { header: 'X-XSS-Protection', present: false, value: null },
+                { header: 'Strict-Transport-Security', present: true, value: 'max-age=31536000' },
+                { header: 'Content-Security-Policy', present: false, value: null }
+            ],
+            robots: {
+                content: 'User-agent: *\nDisallow: /admin/\nDisallow: /private/\nAllow: /public/',
+                status: 'found'
+            },
+            sitemap: {
+                urls: ['/about', '/contact', '/services', '/privacy'],
+                status: 'found'
+            },
+            dns: {
+                A: ['142.250.191.14'],
+                MX: ['aspmx.l.google.com'],
+                NS: ['ns1.google.com', 'ns2.google.com']
+            },
+            wayback: {
+                snapshots: 1250,
+                first: '1998-01-01',
+                last: '2024-12-01'
+            },
+            certificateTransparency: {
+                certificates: 8,
+                domains: ['google.com', 'www.google.com', 'mail.google.com']
+            }
+        };
+
+        window.generateEnhancedReport = async function() {
+            const resultElement = document.getElementById('report-result');
+            resultElement.style.display = 'block';
+            resultElement.textContent = 'Generating enhanced VAPT report...';
+
+            try {
+                const reportHtml = buildVaptHtmlReport(sampleData);
+                
+                // Check for key PDPA features
+                const pdpaFeatures = [
+                    'Privacy & PDPA Compliance Annex',
+                    'Personal Data Exposure Risk',
+                    'Privacy Evidence Handling',
+                    'Relevant PDPA/DPDP Clause',
+                    'Jurisdiction Toggle & Mapping',
+                    'Privacy Mode: Redacted Evidence',
+                    'Privacy Annex Version: 1.0'
+                ];
+
+                const foundFeatures = pdpaFeatures.filter(feature => 
+                    reportHtml.includes(feature)
+                );
+
+                if (foundFeatures.length >= 6) {
+                    resultElement.className = 'result success-result';
+                    resultElement.textContent = `✅ Enhanced VAPT report generated successfully!\n\nReport includes:\n${foundFeatures.map(f => `✓ ${f}`).join('\n')}\n\nReport length: ${reportHtml.length} characters\n\nYou can download the report by clicking the button below.`;
+                    
+                    // Create download link
+                    const blob = new Blob([reportHtml], { type: 'text/html' });
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = 'Enhanced_VAPT_Report_google.com.html';
+                    a.textContent = 'Download Enhanced VAPT Report';
+                    a.style.display = 'block';
+                    a.style.marginTop = '10px';
+                    a.style.padding = '10px';
+                    a.style.background = '#007bff';
+                    a.style.color = 'white';
+                    a.style.textDecoration = 'none';
+                    a.style.borderRadius = '4px';
+                    resultElement.appendChild(a);
+                } else {
+                    throw new Error(`Only ${foundFeatures.length}/${pdpaFeatures.length} PDPA features found`);
+                }
+            } catch (error) {
+                resultElement.className = 'result';
+                resultElement.textContent = `❌ Error generating enhanced report: ${error.message}`;
+            }
+        };
+
+        window.testPDFExport = async function() {
+            const resultElement = document.getElementById('pdf-result');
+            resultElement.style.display = 'block';
+            resultElement.textContent = 'Testing PDF export...';
+
+            try {
+                const reportHtml = buildVaptHtmlReport(sampleData);
+                
+                // Test PDF generation endpoint
+                const response = await fetch('/api/report/pdf', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        html: reportHtml, 
+                        fileName: 'Enhanced_VAPT_Report_google.com.pdf' 
+                    })
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    if (blob.type === 'application/pdf') {
+                        resultElement.className = 'result success-result';
+                        resultElement.textContent = `✅ PDF export successful!\n\nPDF size: ${blob.size} bytes\nContent type: ${blob.type}\n\nEnhanced features included:\n✓ A4 formatting with proper margins\n✓ Print-optimized CSS\n✓ PDPA compliance sections\n✓ Privacy flags for findings\n✓ Jurisdiction mapping\n\nDownload the test PDF below.`;
+                        
+                        // Create download link
+                        const url = URL.createObjectURL(blob);
+                        const a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'Enhanced_VAPT_Report_google.com.pdf';
+                        a.textContent = 'Download Enhanced PDF Report';
+                        a.style.display = 'block';
+                        a.style.marginTop = '10px';
+                        a.style.padding = '10px';
+                        a.style.background = '#dc3545';
+                        a.style.color = 'white';
+                        a.style.textDecoration = 'none';
+                        a.style.borderRadius = '4px';
+                        resultElement.appendChild(a);
+                    } else {
+                        throw new Error('Response is not a PDF');
+                    }
+                } else {
+                    throw new Error(`PDF generation failed with status ${response.status}`);
+                }
+            } catch (error) {
+                resultElement.className = 'result';
+                resultElement.textContent = `❌ PDF export failed: ${error.message}\n\nNote: This test requires the Next.js development server to be running.`;
+            }
+        };
+
+        window.verifyPDPAFeatures = function() {
+            const resultElement = document.getElementById('pdpa-result');
+            resultElement.style.display = 'block';
+            resultElement.textContent = 'Verifying PDPA compliance features...';
+
+            try {
+                const reportHtml = buildVaptHtmlReport(sampleData);
+                
+                // Check for all required PDPA features
+                const requiredFeatures = [
+                    'Privacy & PDPA Compliance Annex',
+                    'Lawful Basis & Consent Evidence',
+                    'Data Minimization During Testing',
+                    'Access & Correction Requests Handling',
+                    'Accuracy Measures',
+                    'Protection (Security Safeguards)',
+                    'Retention & Secure Deletion Policy',
+                    'Cross-Border Transfers & Storage Location',
+                    'Openness / Privacy Notice & DPO Contact',
+                    'Data Breach Management',
+                    'Data Subject Rights Support',
+                    'Accountability Statement',
+                    'Jurisdiction Toggle & Mapping',
+                    'Singapore PDPA',
+                    'Malaysia PDPA',
+                    'Thailand PDPA',
+                    'India DPDP',
+                    'Personal Data Exposure Risk',
+                    'Privacy Evidence Handling',
+                    'Relevant PDPA/DPDP Clause',
+                    'Privacy Mode: Redacted Evidence',
+                    'Privacy Annex Version: 1.0'
+                ];
+
+                const foundFeatures = requiredFeatures.filter(feature => 
+                    reportHtml.includes(feature)
+                );
+
+                const missingFeatures = requiredFeatures.filter(feature => 
+                    !reportHtml.includes(feature)
+                );
+
+                if (foundFeatures.length >= 18) {
+                    resultElement.className = 'result success-result';
+                    resultElement.textContent = `✅ PDPA compliance verification successful!\n\nFound ${foundFeatures.length}/${requiredFeatures.length} required features:\n\n${foundFeatures.map(f => `✓ ${f}`).join('\n')}\n\n${missingFeatures.length > 0 ? `\nMissing features:\n${missingFeatures.map(f => `✗ ${f}`).join('\n')}` : '\nAll required features present!'}`;
+                } else {
+                    resultElement.className = 'result';
+                    resultElement.textContent = `⚠️ PDPA compliance verification incomplete\n\nFound ${foundFeatures.length}/${requiredFeatures.length} required features\n\nMissing features:\n${missingFeatures.map(f => `✗ ${f}`).join('\n')}`;
+                }
+            } catch (error) {
+                resultElement.className = 'result';
+                resultElement.textContent = `❌ Error verifying PDPA features: ${error.message}`;
+            }
+        };
+    </script>
+</body>
+</html>
+

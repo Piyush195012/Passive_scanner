@@ -1,0 +1,21 @@
+/tracedrill-app
+├── /public
+│   ├── /assets
+│   │   ├── logo.png
+│   │   ├── background_vid.mp4
+│   │   └── cybersecurity-image.jpg
+├── /src
+│   ├── /app
+│   │   ├── layout.js
+│   │   ├── page.js
+│   │   ├── /components
+│   │   │   ├── Header.js
+│   │   │   ├── Hero.js
+│   │   │   ├── Services.js
+│   │   │   ├── About.js
+│   │   │   ├── Contact.js
+│   │   │   ├── Footer.js
+│   │   │   └── Modal.js
+│   ├── /styles
+│   │   ├── globals.css
+│   │   └── animations.css

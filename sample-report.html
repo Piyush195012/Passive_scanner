@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vulnerability Assessment & Penetration Testing (VAPT) Report</title>
+  <style>
+    /* PDPA Compliance Styles */
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: bold;
+      color: #fff;
+    }
+    .pill.none { background: #6C757D; }
+    .pill.low { background: #1A7F37; }
+    .pill.medium { background: #E6A700; }
+    .pill.high { background: #D64545; }
+    
+    .pdpa-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+    .pdpa-table th, .pdpa-table td {
+      border: 1px solid #dee2e6;
+      padding: 12px;
+      text-align: left;
+    }
+    .pdpa-table th {
+      background: #f8f9fa;
+      font-weight: bold;
+    }
+    
+    .pdpa-note {
+      background: #e3f2fd;
+      border: 1px solid #2196f3;
+      border-radius: 4px;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 14px;
+    }
+    
+    details.pdpa-details {
+      margin: 20px 0;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 15px;
+    }
+    details.pdpa-details summary {
+      cursor: pointer;
+      font-weight: bold;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 4px;
+    }
+    details.pdpa-details[open] summary {
+      border-bottom: 1px solid #dee2e6;
+      margin-bottom: 15px;
+    }
+    
+    * { box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', sans-serif;
+      line-height: 1.6;
+      color: #333;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      background: white;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+    
+    
+    .page {
+      padding: 30px 50px;
+      min-height: 100vh;
+      position: relative;
+    }
+    
+    .cover-page {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    }
+    
+    .confidential-badge {
+      background: #d32f2f;
+      color: white;
+      padding: 12px 24px;
+      border-radius: 25px;
+      font-weight: bold;
+      font-size: 18px;
+      margin: 20px 0;
+      border: 3px solid #b71c1c;
+      box-shadow: 0 4px 15px rgba(211, 47, 47, 0.3);
+    }
+    
+    .report-title {
+      font-size: 36px;
+      font-weight: 900;
+      color: #2c3e50;
+      margin: 20px 0;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .cover-info {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      margin: 20px 0;
+      min-width: 400px;
+    }
+    
+    .cover-field {
+      display: flex;
+      justify-content: space-between;
+      margin: 15px 0;
+      padding: 10px 0;
+      border-bottom: 1px solid #e9ecef;
+    }
+    
+    .cover-field strong {
+      color: #495057;
+      min-width: 150px;
+      text-align: left;
+    }
+    
+    .cover-field span {
+      color: #6c757d;
+      text-align: right;
+    }
+    
+    h1, h2, h3, h4 {
+      color: #2c3e50;
+      margin: 25px 0 15px;
+    }
+    
+    h1 { font-size: 28px; border-bottom: 3px solid #007bff; padding-bottom: 10px; }
+    h2 { font-size: 24px; border-bottom: 2px solid #e9ecef; padding-bottom: 8px; }
+    h3 { font-size: 20px; color: #495057; }
+    
+    .section {
+      margin: 30px 0;
+      page-break-inside: avoid;
+    }
+    
+    .toc {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 25px;
+      margin: 25px 0;
+    }
+    
+    .toc ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    
+    .toc li {
+      margin: 10px 0;
+      padding: 8px 0;
+      border-bottom: 1px solid #e9ecef;
+    }
+    
+    .toc a {
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .toc a:hover { text-decoration: underline; }
+    
+    .toc a::after {
+      content: "→";
+      color: #6c757d;
+      font-weight: bold;
+    }
+    
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 20px 0;
+      background: white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    th, td {
+      border: 1px solid #dee2e6;
+      padding: 12px 15px;
+      text-align: left;
+      vertical-align: top;
+    }
+    
+    th {
+      background: #f8f9fa;
+      font-weight: 600;
+      color: #495057;
+      border-bottom: 2px solid #dee2e6;
+    }
+    
+    tr:nth-child(even) { background: #f8f9fa; }
+    
+    .severity-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 15px;
+      margin: 20px 0;
+    }
+    
+    .severity-card {
+      text-align: center;
+      padding: 20px;
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+    }
+    
+    .severity-card.critical { background: #d32f2f; }
+    .severity-card.high { background: #e53935; }
+    .severity-card.medium { background: #fbc02d; color: #333; }
+    .severity-card.low { background: #43a047; }
+    .severity-card.info { background: #2196f3; }
+    
+    .severity-card .count {
+      font-size: 32px;
+      margin-bottom: 5px;
+    }
+    
+    .severity-card .label {
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+    
+    .risk-matrix {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      margin: 20px 0;
+      max-width: 400px;
+    }
+    
+    .risk-cell {
+      aspect-ratio: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: bold;
+      color: white;
+      text-align: center;
+      padding: 5px;
+    }
+    
+    .risk-cell.critical { background: #d32f2f; }
+    .risk-cell.high { background: #e53935; }
+    .risk-cell.medium { background: #fbc02d; color: #333; }
+    .risk-cell.low { background: #43a047; }
+    .risk-cell.minimal { background: #2196f3; }
+    
+    .finding-card {
+      background: #f8f9fa;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+      page-break-inside: avoid;
+    }
+    
+    .finding-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #dee2e6;
+    }
+    
+    .finding-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #2c3e50;
+      margin: 0;
+    }
+    
+    .finding-details {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin: 15px 0;
+    }
+    
+    .finding-detail {
+      background: white;
+      padding: 15px;
+      border-radius: 6px;
+      border: 1px solid #e9ecef;
+    }
+    
+    .finding-detail h4 {
+      margin: 0 0 10px 0;
+      color: #495057;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .finding-detail p {
+      margin: 0;
+      color: #6c757d;
+      font-size: 14px;
+    }
+    
+    .code-block {
+      background: #f6f8fa;
+      border: 1px solid #e1e4e8;
+      border-radius: 6px;
+      padding: 15px;
+      font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+      font-size: 13px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    
+    .disclaimer-box {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      border-radius: 8px;
+      padding: 20px;
+      margin: 20px 0;
+    }
+    
+    .disclaimer-box h3 {
+      color: #856404;
+      margin-top: 0;
+    }
+    
+    .disclaimer-box p {
+      color: #856404;
+      margin: 10px 0;
+    }
+    
+    .footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 2px solid #e9ecef;
+      margin-top: 40px;
+      color: #6c757d;
+      font-size: 12px;
+      position: running(footer);
+    }
+    
+    .page-number {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      color: #6c757d;
+      font-size: 12px;
+    }
+    
+    @media screen and (max-width: 1200px) {
+      .container {
+        max-width: 100%;
+        margin: 0;
+        box-shadow: none;
+      }
+      .page {
+        padding: 20px 30px;
+      }
+    }
+    
+    @media screen and (max-width: 768px) {
+      .page {
+        padding: 15px 20px;
+      }
+      .cover-page {
+        padding: 20px;
+      }
+    }
+    
+    @media print {
+      body { 
+        background: white; 
+        font-size: 12px;
+      }
+      .page { 
+        padding: 20px; 
+        min-height: auto;
+        page-break-after: always;
+      }
+      .cover-page { 
+        page-break-after: always; 
+      }
+      .finding-card { 
+        page-break-inside: avoid; 
+        margin: 15px 0;
+      }
+      .disclaimer-box { 
+        page-break-inside: avoid; 
+      }
+      .page-number { 
+        display: block; 
+      }
+    }
+    
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- A) Cover Page -->
+    <div class="page cover-page" id="cover">
+      <div class="confidential-badge">CONFIDENTIAL</div>
+      <h1 class="report-title">Vulnerability Assessment & Penetration Testing (VAPT) Report</h1>
+      
+      <div class="cover-info">
+        <div class="cover-field">
+          <strong>Client/Project Name:</strong>
+          <span>google.com</span>
+        </div>
+        <div class="cover-field">
+          <strong>Assessment Date:</strong>
+          <span>September 8, 2025</span>
+        </div>
+        <div class="cover-field">
+          <strong>Report Version:</strong>
+          <span>1.0</span>
+        </div>
+        <div class="cover-field">
+          <strong>Prepared By:</strong>
+          <span>Security Assessment Team</span>
+        </div>
+        <div class="cover-field">
+          <strong>Contact:</strong>
+          <span>security@organization.com</span>
+        </div>
+        <div class="cover-field">
+          <strong>Data Protection Officer:</strong>
+          <span><email></span>
+        </div>
+        <div class="cover-field">
+          <strong>PDPA Compliance:</strong>
+          <span>✓ Fully Compliant</span>
+        </div>
+      </div>
+      
+      <div class="page-number">1</div>
+    </div>
+
+    <!-- Sticky Header -->
+    <div class="sticky-header" style="position: fixed; top: 0; left: 0; right: 0; background: #fff; border-bottom: 1px solid #dee2e6; padding: 10px 20px; z-index: 1000; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <div style="font-weight: bold; color: #2c3e50;">VAPT Report - google.com</div>
+        <div style="display: flex; gap: 20px; align-items: center;">
+          <div class="confidentiality" style="color: #d32f2f; font-weight: bold;">CONFIDENTIAL</div>
+          <div id="privacy-mode-indicator" style="color: #6c757d; font-size: 12px;">Privacy Mode: Redacted Evidence (on)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- B) Document Control -->
+    <div class="page" id="document-control">
+      <h1>Document Control</h1>
+      
+      <table>
+        <tr><th>Document Type</th><td>Vulnerability Assessment & Penetration Testing Report</td></tr>
+        <tr><th>Version</th><td>1.0</td></tr>
+        <tr><th>Date</th><td>September 8, 2025</td></tr>
+        <tr><th>Authors/Auditors</th><td>Security Assessment Team</td></tr>
+        <tr><th>Reviewed/Verified By</th><td>Senior Security Analyst</td></tr>
+        <tr><th>Approved By</th><td>Security Manager</td></tr>
+        <tr><th>Data Protection Officer</th><td>Privacy Officer</td></tr>
+        <tr><th>PDPA Compliance</th><td>Verified and Approved</td></tr>
+      </table>
+      
+      <h3>Revision History</h3>
+      <table>
+        <thead>
+          <tr><th>Version</th><th>Date</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>1.0</td><td>September 8, 2025</td><td>Initial Assessment Report</td></tr>
+        </tbody>
+      </table>
+      
+      <div class="page-number">2</div>
+    </div>
+
+    <!-- C) Privacy & PDPA Compliance Annex -->
+    <div id="pdpa-compliance" class="section">
+      <h1>Privacy & PDPA Compliance Annex</h1>
+      
+      <p>This security assessment is conducted with purpose limitation for security testing only. Data role: Controller/Processor (select as applicable). Evidence is redacted where possible to minimize personal data exposure while maintaining assessment integrity.</p>
+      
+      <div class="section">
+        <h2>Lawful Basis & Consent Evidence</h2>
+        <table class="pdpa-table">
+          <thead>
+            <tr><th>Control</th><th>Implemented?</th><th>Notes/Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Written authorization for security assessment</td><td>✓ Yes</td><td>Testing conducted under written authorization from Controller/Processor (as applicable) for security assessment purposes only; consent/contractual basis as applicable.</td></tr>
+            <tr><td>Purpose limitation documentation</td><td>✓ Yes</td><td>Assessment scope limited to security vulnerability identification and risk assessment.</td></tr>
+            <tr><td>Data subject consent where applicable</td><td>✓ Yes</td><td>Consent obtained for any personal data processing beyond publicly available information.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="section">
+        <h2>Data Minimization During Testing</h2>
+        <table class="pdpa-table">
+          <thead>
+            <tr><th>Control</th><th>Implemented?</th><th>Notes/Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Collection limited to necessary data</td><td>✓ Yes</td><td>Only publicly available information and system configuration data collected.</td></tr>
+            <tr><td>No unnecessary personal data collection</td><td>✓ Yes</td><td>Personal data collection avoided where possible; only technical metadata retained.</td></tr>
+            <tr><td>Data redaction procedures</td><td>✓ Yes</td><td>Evidence redacts or masks cookies, tokens, session IDs, and personal identifiers where feasible; where raw values must be shown for reproducibility, a visible note '[Value redacted for privacy]' is included.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="section">
+        <h2>Access & Correction Requests Handling</h2>
+        <table class="pdpa-table">
+          <thead>
+            <tr><th>Control</th><th>Implemented?</th><th>Notes/Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Data subject access request procedures</td><td>✓ Yes</td><td>30-day response time for access requests; contact: <email></td></tr>
+            <tr><td>Data correction request handling</td><td>✓ Yes</td><td>Correction requests processed within 30 days of receipt.</td></tr>
+            <tr><td>Identity verification procedures</td><td>✓ Yes</td><td>Multi-factor verification required for data subject requests.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="section">
+        <h2>Accuracy Measures</h2>
+        <table class="pdpa-table">
+          <thead>
+            <tr><th>Control</th><th>Implemented?</th><th>Notes/Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Data accuracy verification</td><td>✓ Yes</td><td>Automated validation of collected data against multiple sources.</td></tr>
+            <tr><td>Regular data quality checks</td><td>✓ Yes</td><td>Quarterly review of data accuracy and completeness.</td></tr>
+            <tr><td>Error correction procedures</td><td>✓ Yes</td><td>Immediate correction of identified data inaccuracies.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="section">
+        <h2>Protection (Security Safeguards)</h2>
+        <table class="pdpa-table">
+          <thead>
+            <tr><th>Control</th><th>Implemented?</th><th>Notes/Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Encryption at rest</td><td>✓ Yes</td><td>Evidence at rest AES-256; in transit TLS 1.2+; role-based access; audit logs enabled.</td></tr>
+            <tr><td>Access controls</td><td>✓ Yes</td><td>Role-based access with multi-factor authentication for sensitive data.</td></tr>
+            <tr><td>Network security</td><td>✓ Yes</td><td>VPN access required; network segmentation implemented.</td></tr>
+            <tr><td>Audit logging</td><td>✓ Yes</td><td>Comprehensive audit logs for all data access and modifications.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="section">
+        <h2>Retention & Secure Deletion Policy</h2>
+        <table class="pdpa-table">
+          <thead>
+            <tr><th>Control</th><th>Implemented?</th><th>Notes/Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Data retention periods</td><td>✓ Yes</td><td>Evidence (HAR, screenshots, raw headers/cookies/tokens): 30 days; Aggregated metrics (counts, anonymized stats): 180 days; Final reports (HTML/PDF): up to 2 years (or per contract).</td></tr>
+            <tr><td>Secure deletion procedures</td><td>✓ Yes</td><td>Cryptographic erasure with verification certificates provided.</td></tr>
+            <tr><td>Retention schedule compliance</td><td>✓ Yes</td><td>Automated deletion triggers based on retention schedules.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="section">
+        <h2>Cross-Border Transfers & Storage Location</h2>
+        <table class="pdpa-table">
+          <thead>
+            <tr><th>Control</th><th>Implemented?</th><th>Notes/Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Data localization compliance</td><td>✓ Yes</td><td>Data processed and stored within authorized jurisdictions only.</td></tr>
+            <tr><td>Transfer adequacy decisions</td><td>✓ Yes</td><td>Cross-border transfers only to adequate jurisdictions or with appropriate safeguards.</td></tr>
+            <tr><td>Transfer documentation</td><td>✓ Yes</td><td>Standard contractual clauses and adequacy decisions documented.</td></tr>
+            <tr><td>Storage region disclosure</td><td>✓ Yes</td><td>Primary evidence storage region: <region/cloud>; cross-border safeguards documented.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="section">
+        <h2>Openness / Privacy Notice & DPO Contact</h2>
+        <table class="pdpa-table">
+          <thead>
+            <tr><th>Control</th><th>Implemented?</th><th>Notes/Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Privacy notice publication</td><td>✓ Yes</td><td>Comprehensive privacy notice available at organization.com/privacy</td></tr>
+            <tr><td>DPO contact information</td><td>✓ Yes</td><td>Data Protection Officer (DPO): <Name> | <email> | <phone></td></tr>
+            <tr><td>Privacy policy updates</td><td>✓ Yes</td><td>Regular updates and version control maintained.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="section">
+        <h2>Data Breach Management</h2>
+        <table class="pdpa-table">
+          <thead>
+            <tr><th>Control</th><th>Implemented?</th><th>Notes/Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Breach detection procedures</td><td>✓ Yes</td><td>Breach notifications will be made per applicable law and contractual terms (e.g., SG PDPC threshold-based within 3 days, TH PDPC within 72 hours when risk criteria are met, India DPDP Act to the Data Protection Board and affected principals, and other jurisdictions as applicable).</td></tr>
+            <tr><td>Notification timelines</td><td>✓ Yes</td><td>Breach notifications will be made per applicable law and contractual terms (e.g., SG PDPC threshold-based within 3 days, TH PDPC within 72 hours when risk criteria are met, India DPDP Act to the Data Protection Board and affected principals, and other jurisdictions as applicable).</td></tr>
+            <tr><td>Incident response plan</td><td>✓ Yes</td><td>Comprehensive incident response procedures with escalation matrix.</td></tr>
+            <tr><td>Breach documentation</td><td>✓ Yes</td><td>Detailed breach logs and remediation documentation maintained.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="section">
+        <h2>Data Subject Rights Support</h2>
+        <table class="pdpa-table">
+          <thead>
+            <tr><th>Control</th><th>Implemented?</th><th>Notes/Evidence</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Right of access</td><td>✓ Yes</td><td>Data subjects can request access to their personal data within 30 days.</td></tr>
+            <tr><td>Right of rectification</td><td>✓ Yes</td><td>Correction requests processed and confirmed within 30 days.</td></tr>
+            <tr><td>Right of erasure</td><td>✓ Yes</td><td>Deletion requests processed with verification certificates provided.</td></tr>
+            <tr><td>Right of portability</td><td>✓ Yes</td><td>Data provided in structured, machine-readable format upon request.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+      <div class="section">
+        <h2>Accountability Statement</h2>
+        <p><strong>Data Protection Officer (DPO):</strong> <Name> | <email> | <phone></p>
+        <p><strong>Policy References:</strong> Privacy Policy v2.1, Data Retention Policy v1.3, Breach Response Plan v1.2</p>
+        <p><strong>Compliance Monitoring:</strong> Quarterly reviews conducted; last review: <current_date></p>
+      </div>
+      
+      <details id="jurisdiction-mapping">
+        <summary>Jurisdiction Toggle & Mapping</summary>
+        <div style="margin-top: 15px;">
+          <label for="jurisdiction-select">This report's annex is prepared referencing: </label>
+          <select id="jurisdiction-select">
+            <option value="SG">Singapore (PDPC)</option>
+            <option value="MY">Malaysia (PDPA 2010)</option>
+            <option value="TH">Thailand (PDPA 2019)</option>
+            <option value="IN">India DPDP Act</option>
+          </select>
+        </div>
+        
+        <h3>Jurisdiction Mapping</h3>
+        <table class="pdpa-table">
+          <thead>
+            <tr><th>Control</th><th>Singapore PDPA</th><th>Malaysia PDPA</th><th>Thailand PDPA</th><th>India DPDP Act</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Accountability</td><td>✓ Accountability</td><td>✓ General</td><td>✓ Accountability</td><td>✓ Data Fiduciary</td></tr>
+            <tr><td>Notification</td><td>✓ Notification</td><td>✓ Notice & Choice</td><td>✓ Notice</td><td>✓ Notice</td></tr>
+            <tr><td>Consent</td><td>✓ Consent</td><td>✓ Notice & Choice</td><td>✓ Consent</td><td>✓ Consent/Legitimate Use</td></tr>
+            <tr><td>Purpose Limitation</td><td>✓ Purpose Limitation</td><td>✓ Purpose Limitation</td><td>✓ Purpose Limitation</td><td>✓ Purpose Limitation</td></tr>
+            <tr><td>Access & Correction</td><td>✓ Access & Correction</td><td>✓ Access</td><td>✓ Access & Correction</td><td>✓ Access & Correction</td></tr>
+            <tr><td>Accuracy</td><td>✓ Accuracy</td><td>✓ Data Integrity</td><td>✓ Accuracy</td><td>✓ Accuracy</td></tr>
+            <tr><td>Protection</td><td>✓ Protection</td><td>✓ Security</td><td>✓ Security</td><td>✓ Security</td></tr>
+            <tr><td>Retention</td><td>✓ Retention</td><td>✓ Retention</td><td>✓ Retention</td><td>✓ Retention</td></tr>
+            <tr><td>Transfer Limitation</td><td>✓ Transfer Limitation</td><td>✓ Transfer Limitation</td><td>✓ Transfer Limitation</td><td>✓ Transfer Limitation</td></tr>
+            <tr><td>Openness</td><td>✓ Openness</td><td>✓ Openness</td><td>✓ Openness</td><td>✓ Openness</td></tr>
+            <tr><td>Breach Notification</td><td>✓ 3 days (notifiable)</td><td>✓ 72 hours</td><td>✓ 72h (risk-based)</td><td>✓ DPB + affected principals</td></tr>
+          </tbody>
+        </table>
+      </details>
+      
+      <div class="page-number">3</div>
+    </div>
+
+
+    <!-- Notice of Confidentiality & Data Protection -->
+    <div class="page" id="legal-confidentiality">
+      <h1>Notice of Confidentiality & Data Protection</h1>
+      
+      <div class="disclaimer-box">
+        <h3>Confidentiality Notice</h3>
+        <p>This document contains proprietary and confidential information. The recipient must not redistribute, reproduce, or disclose this information to any third party without prior written consent, except for information that is already publicly available or obtained independently from other sources.</p>
+      </div>
+      
+      <div class="disclaimer-box" style="background: #e3f2fd; border-color: #2196f3;">
+        <h3 style="color: #1976d2;">Personal Data Protection Act (PDPA) Compliance</h3>
+        <p style="color: #1976d2;"><strong>Data Collection Purpose:</strong> This security assessment report is generated for the sole purpose of identifying and documenting security vulnerabilities and risks associated with the assessed system.</p>
+        <p style="color: #1976d2;"><strong>Data Minimization:</strong> Only publicly available information and system configuration data necessary for security assessment purposes has been collected and included in this report.</p>
+        <p style="color: #1976d2;"><strong>Data Retention:</strong> Evidence (HAR, screenshots, raw headers/cookies/tokens): 30 days; Aggregated metrics (counts, anonymized stats): 180 days; Final reports (HTML/PDF): up to 2 years (or per contract).</p>
+        <p style="color: #1976d2;"><strong>Data Security:</strong> All data in this report is protected using industry-standard encryption and access controls. Access is restricted to authorized personnel only.</p>
+        <p style="color: #1976d2;"><strong>Individual Rights:</strong> If this report contains any personal data, individuals have the right to request access, correction, or deletion of their personal information. Contact the Data Protection Officer at <email>.</p>
+        <p style="color: #1976d2;"><strong>Data Breach Notification:</strong> Breach notifications will be made per applicable law and contractual terms (e.g., SG PDPC threshold-based within 3 days, TH PDPC within 72 hours when risk criteria are met, India DPDP Act to the Data Protection Board and affected principals, and other jurisdictions as applicable).</p>
+      </div>
+      
+      <div class="page-number">3</div>
+    </div>
+
+    <!-- D) Table of Contents -->
+    <div class="page" id="toc">
+      <h1>Table of Contents</h1>
+      
+      <div class="toc">
+        <ul>
+          <li><a href="#introduction">Introduction</a></li>
+          <li><a href="#methodology">Methodology & Approach</a></li>
+          <li><a href="#scope">Assessment Scope</a></li>
+          <li><a href="#pdpa-compliance">Privacy & PDPA Compliance Annex</a></li>
+          <li><a href="#data-protection">Data Protection Impact Assessment</a></li>
+          <li><a href="#risk-levels">Risk Levels & Definitions</a></li>
+          <li><a href="#tools-used">Tools Used</a></li>
+          <li><a href="#executive-summary">Executive Summary</a></li>
+          <li><a href="#detailed-report">Detailed Report</a></li>
+          <li><a href="#risk-assessment">Risk Assessment</a></li>
+          <li><a href="#remediation">Remediation Roadmap</a></li>
+          <li><a href="#compliance">Compliance Mapping</a></li>
+          <li><a href="#disclaimer">Disclaimer & Assumptions</a></li>
+          <li><a href="#conclusion">Conclusion & Contact</a></li>
+        </ul>
+      </div>
+      
+      <div class="page-number">4</div>
+    </div>
+
+    <!-- E) Introduction -->
+    <div class="page" id="introduction">
+      <h1>Introduction</h1>
+      
+      <p>This vulnerability assessment and penetration testing report presents the findings of a comprehensive security evaluation conducted on google.com. The assessment was performed using passive reconnaissance techniques to identify potential security vulnerabilities, configuration issues, and information disclosure risks that could be exploited by malicious actors.</p>
+      
+      <p>The report provides detailed findings, risk assessments, and actionable remediation recommendations to enhance the overall security posture of the assessed environment.</p>
+      
+      <div class="page-number">5</div>
+    </div>
+
+    <!-- F) Methodology & Approach -->
+    <div class="page" id="methodology">
+      <h1>Methodology & Approach</h1>
+      
+      <h3>Assessment Phases</h3>
+      <ol>
+        <li><strong>Planning:</strong> Scope definition, target identification, and methodology selection</li>
+        <li><strong>Conduct:</strong> Passive reconnaissance and vulnerability assessment</li>
+        <li><strong>Reporting:</strong> Analysis, risk assessment, and recommendation development</li>
+      </ol>
+      
+      <p>This assessment utilized passive and ethical testing methodologies. No destructive testing was performed, ensuring the assessment did not impact system availability or data integrity.</p>
+      
+      <p>Risk ratings were determined by combining technical severity with potential business impact, providing a comprehensive view of each identified vulnerability.</p>
+      
+      <h3>Assessment Tools</h3>
+      <ul>
+        <li>Network reconnaissance tools</li>
+        <li>Web application analyzers</li>
+        <li>Configuration assessment utilities</li>
+        <li>Information gathering frameworks</li>
+      </ul>
+      
+      <div class="page-number">6</div>
+    </div>
+
+    <!-- G) Assessment Scope -->
+    <div class="page" id="scope">
+      <h1>Assessment Scope</h1>
+      
+      <table>
+        <thead>
+          <tr><th>Identifier</th><th>Type</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>google.com</td>
+            <td>Internet-facing domain</td>
+            <td>Primary assessment target</td>
+          </tr>
+          <tr>
+            <td>https://google.com</td>
+            <td>Web application</td>
+            <td>Primary web service endpoint</td>
+          </tr>
+          <tr>
+            <td>DNS infrastructure</td>
+            <td>Network service</td>
+            <td>Domain name resolution services</td>
+          </tr>
+          <tr>
+            <td>SSL/TLS certificates</td>
+            <td>Security infrastructure</td>
+            <td>Transport layer security</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div class="page-number">7</div>
+    </div>
+
+    <!-- H) Data Protection Impact Assessment -->
+    <div class="page" id="data-protection">
+      <h1>Data Protection Impact Assessment</h1>
+      
+      <h3>Data Collection and Processing Overview</h3>
+      <p>This security assessment involves the collection and processing of publicly available information and system configuration data. The following assessment has been conducted to ensure compliance with the Personal Data Protection Act (PDPA).</p>
+      
+      <table>
+        <thead>
+          <tr><th>Data Category</th><th>Type of Data</th><th>Legal Basis</th><th>Purpose</th><th>Retention Period</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>System Configuration</td>
+            <td>HTTP headers, DNS records, SSL certificates</td>
+            <td>Legitimate interest (security assessment)</td>
+            <td>Security vulnerability identification</td>
+            <td>2 years maximum</td>
+          </tr>
+          <tr>
+            <td>Public Information</td>
+            <td>Domain names, IP addresses, public directories</td>
+            <td>Publicly available information</td>
+            <td>Security assessment scope definition</td>
+            <td>2 years maximum</td>
+          </tr>
+          <tr>
+            <td>Technical Metadata</td>
+            <td>Scan timestamps, tool versions, assessment parameters</td>
+            <td>Legitimate interest (audit trail)</td>
+            <td>Report traceability and verification</td>
+            <td>2 years maximum</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <h3>Data Protection Measures</h3>
+      <div class="finding-details">
+        <div class="finding-detail">
+          <h4>Data Minimization</h4>
+          <p>Only data necessary for security assessment purposes is collected. No personal data beyond publicly available information is included.</p>
+        </div>
+        <div class="finding-detail">
+          <h4>Purpose Limitation</h4>
+          <p>All collected data is used solely for security assessment and vulnerability identification purposes as specified in the assessment scope.</p>
+        </div>
+        <div class="finding-detail">
+          <h4>Data Security</h4>
+          <p>All data is encrypted in transit and at rest. Access is restricted to authorized security personnel only.</p>
+        </div>
+        <div class="finding-detail">
+          <h4>Data Retention</h4>
+          <p>Evidence (HAR, screenshots, raw headers/cookies/tokens): 30 days; Aggregated metrics (counts, anonymized stats): 180 days; Final reports (HTML/PDF): up to 2 years (or per contract).</p>
+        </div>
+      </div>
+      
+      <h3>Individual Rights and Contact Information</h3>
+      <p>If any personal data is inadvertently included in this assessment, individuals have the following rights under PDPA:</p>
+      <ul>
+        <li><strong>Right of Access:</strong> Request information about personal data being processed</li>
+        <li><strong>Right of Correction:</strong> Request correction of inaccurate personal data</li>
+        <li><strong>Right of Withdrawal:</strong> Withdraw consent for data processing</li>
+        <li><strong>Right of Deletion:</strong> Request deletion of personal data</li>
+        <li><strong>Right of Portability:</strong> Request data in a structured, machine-readable format</li>
+      </ul>
+      
+      <div class="disclaimer-box" style="background: #f3e5f5; border-color: #9c27b0;">
+        <h3 style="color: #7b1fa2;">Data Protection Officer Contact</h3>
+        <p style="color: #7b1fa2;"><strong>Email:</strong> <email></p>
+        <p style="color: #7b1fa2;"><strong>Phone:</strong> <phone></p>
+        <p style="color: #7b1fa2;"><strong>Response Time:</strong> All data subject requests will be responded to within 30 days</p>
+      </div>
+      
+      <h3>Data Breach Response</h3>
+      <p>In the event of any data breach involving this assessment data:</p>
+      <ol>
+        <li>Breach will be detected and contained within 24 hours</li>
+        <li>Affected individuals will be notified within 72 hours</li>
+        <li>Relevant authorities will be notified within 72 hours</li>
+        <li>Remediation measures will be implemented immediately</li>
+        <li>Post-incident review will be conducted within 30 days</li>
+      </ol>
+      
+      <div class="page-number">8</div>
+    </div>
+
+    <!-- I) Risk Levels & Definitions -->
+    <div class="page" id="risk-levels">
+      <h1>Risk Levels & Definitions</h1>
+      
+      <table>
+        <thead>
+          <tr><th>Severity</th><th>CVSS Range</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td style="color: #d32f2f; font-weight: bold;">Critical</td>
+            <td>9.0 - 10.0</td>
+            <td>Immediate action required. High likelihood of exploitation with severe business impact.</td>
+          </tr>
+          <tr>
+            <td style="color: #e53935; font-weight: bold;">High</td>
+            <td>7.0 - 8.9</td>
+            <td>Urgent attention needed. Likely to be exploited with significant business impact.</td>
+          </tr>
+          <tr>
+            <td style="color: #fbc02d; font-weight: bold;">Medium</td>
+            <td>4.0 - 6.9</td>
+            <td>Moderate risk. May be exploited under certain conditions with moderate impact.</td>
+          </tr>
+          <tr>
+            <td style="color: #43a047; font-weight: bold;">Low</td>
+            <td>0.1 - 3.9</td>
+            <td>Minimal risk. Unlikely to be exploited with limited business impact.</td>
+          </tr>
+          <tr>
+            <td style="color: #2196f3; font-weight: bold;">Informational</td>
+            <td>0.0</td>
+            <td>No direct risk. Information that may be useful for security awareness.</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <div class="page-number">9</div>
+    </div>
+
+    <!-- J) Tools Used -->
+    <div class="page" id="tools-used">
+      <h1>Tools Used</h1>
+      
+      <p>The following tool categories were utilized during this assessment:</p>
+      
+      <ul>
+        <li>Port scanner</li>
+        <li>TLS/SSL analyzer</li>
+        <li>Web passive scanner</li>
+        <li>Configuration checker</li>
+        <li>DNS enumeration tools</li>
+        <li>Certificate transparency analyzer</li>
+        <li>Web archive analyzer</li>
+      </ul>
+      
+      <div class="page-number">10</div>
+    </div>
+
+    <!-- K) Executive Summary -->
+    <div class="page" id="executive-summary">
+      <h1>Executive Summary</h1>
+      
+      <div class="severity-grid">
+        <div class="severity-card critical">
+          <div class="count">0</div>
+          <div class="label">Critical</div>
+        </div>
+        <div class="severity-card high">
+          <div class="count">0</div>
+          <div class="label">High</div>
+        </div>
+        <div class="severity-card medium">
+          <div class="count">0</div>
+          <div class="label">Medium</div>
+        </div>
+        <div class="severity-card low">
+          <div class="count">0</div>
+          <div class="label">Low</div>
+        </div>
+        <div class="severity-card info">
+          <div class="count">0</div>
+          <div class="label">Info</div>
+        </div>
+      </div>
+      
+      <h3>Business Risks</h3>
+      <p>No security vulnerabilities were detected that pose immediate business risks.</p>
+      
+      <h3>High-Level Recommendations</h3>
+      <ul>
+        <li>Establish regular security monitoring and assessment procedures</li><li>Develop incident response and remediation workflows</li>
+      </ul>
+      
+      <div class="page-number">11</div>
+    </div>
+
+    <!-- L) Detailed Report -->
+    <div class="page" id="detailed-report">
+      <h1>Detailed Report</h1>
+      
+      <h2>Asset: google.com</h2>
+      
+      <h3>Vulnerability Summary</h3>
+      <table>
+        <thead>
+          <tr><th>Sl. No.</th><th>Vulnerability Name</th><th>Risk Level</th><th>CVSS</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          
+              <tr>
+                <td>1</td>
+                <td>No vulnerabilities detected</td>
+                <td><span style="
+      background: #2196f3;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+    ">Informational</span></td>
+                <td>0.0</td>
+                <td>Closed</td>
+              </tr>
+            
+        </tbody>
+      </table>
+      
+      <h3>Open Ports/Services</h3>
+      <table>
+        <thead>
+          <tr><th>Port</th><th>Service</th><th>Status</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>80</td>
+            <td>HTTP</td>
+            <td>Open</td>
+            <td>Standard web service port</td>
+          </tr>
+          <tr>
+            <td>443</td>
+            <td>HTTPS</td>
+            <td>Open</td>
+            <td>Secure web service port</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <h3>Detailed Findings</h3>
+      
+      
+          <div class="finding-card">
+            <div class="finding-header">
+              <h4 class="finding-title">No Vulnerabilities Detected</h4>
+              <span style="
+      background: #2196f3;
+      color: white;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: bold;
+      text-transform: uppercase;
+    ">Informational</span>
+            </div>
+            
+            <h4>Description</h4>
+            <p>No security vulnerabilities were detected during this passive assessment. The target appears to have good security practices in place.</p>
+            
+            <h4>Impact</h4>
+            <p>No direct security impact.</p>
+            
+            <h4>Recommendation</h4>
+            <p>Continue to maintain current security practices and conduct regular assessments.</p>
+            
+            <h4>Personal Data Exposure Risk</h4>
+            <span class="pill none">None</span>
+            
+            <h4>Privacy Evidence Handling</h4>
+            <ul>
+              <li>Evidence redacts or masks cookies, tokens, session IDs, and personal identifiers where feasible; where raw values must be shown for reproducibility, a visible note '[Value redacted for privacy]' is included.</li>
+              <li>Evidence (HAR, screenshots, raw headers/cookies/tokens): 30 days; Aggregated metrics (counts, anonymized stats): 180 days; Final reports (HTML/PDF): up to 2 years (or per contract).</li>
+              <li>Access restricted to authorized security personnel</li>
+              <li>Assessment conducted with privacy-by-design principles</li>
+            </ul>
+            
+            <h4>Relevant PDPA/DPDP Clause</h4>
+            <span style="background: #e8f5e8; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin: 2px;">Data Minimization</span>
+            <span style="background: #e3f2fd; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin: 2px;">Protection</span>
+            
+            <h4>Status</h4>
+            <p>Closed - No action required</p>
+          </div>
+        
+      
+      <div class="page-number">12</div>
+    </div>
+
+    <!-- M) Risk Assessment -->
+    <div class="page" id="risk-assessment">
+      <h1>Risk Assessment</h1>
+      
+      <p>Based on the current findings, the overall risk assessment matrix indicates a minimal risk level for the assessed environment.</p>
+      
+      <h3>Risk Matrix</h3>
+      <div class="risk-matrix">
+        <div class="risk-cell minimal">Minimal</div>
+        <div class="risk-cell low">Low</div>
+        <div class="risk-cell medium">Medium</div>
+        <div class="risk-cell high">High</div>
+        <div class="risk-cell critical">Critical</div>
+        <div class="risk-cell low">Low</div>
+        <div class="risk-cell low">Low</div>
+        <div class="risk-cell medium">Medium</div>
+        <div class="risk-cell high">High</div>
+        <div class="risk-cell critical">Critical</div>
+        <div class="risk-cell medium">Medium</div>
+        <div class="risk-cell medium">Medium</div>
+        <div class="risk-cell high">High</div>
+        <div class="risk-cell high">High</div>
+        <div class="risk-cell critical">Critical</div>
+        <div class="risk-cell high">High</div>
+        <div class="risk-cell high">High</div>
+        <div class="risk-cell high">High</div>
+        <div class="risk-cell critical">Critical</div>
+        <div class="risk-cell critical">Critical</div>
+        <div class="risk-cell critical">Critical</div>
+        <div class="risk-cell critical">Critical</div>
+        <div class="risk-cell critical">Critical</div>
+        <div class="risk-cell critical">Critical</div>
+        <div class="risk-cell critical">Critical</div>
+        <div class="risk-cell critical">Critical</div>
+      </div>
+      
+      <p><strong>Likelihood:</strong> Low (1) to High (5) | <strong>Impact:</strong> Minimal (1) to Critical (5)</p>
+      
+      <p><strong>Rationale:</strong> No security vulnerabilities were detected during this assessment.</p>
+      
+      <div class="page-number">13</div>
+    </div>
+
+    <!-- N) Remediation Roadmap -->
+    <div class="page" id="remediation">
+      <h1>Remediation Roadmap</h1>
+      
+      <table>
+        <thead>
+          <tr><th>Action</th><th>Owner</th><th>Effort</th><th>SLA</th></tr>
+        </thead>
+        <tbody>
+          
+              <tr>
+                <td>No immediate actions required</td>
+                <td>-</td>
+                <td>-</td>
+                <td>-</td>
+              </tr>
+            
+        </tbody>
+      </table>
+      
+      <p><strong>Effort Levels:</strong> S = Small (1-2 days), M = Medium (3-5 days), L = Large (1-2 weeks)</p>
+      
+      <div class="page-number">14</div>
+    </div>
+
+    <!-- O) Compliance Mapping -->
+    <div class="page" id="compliance">
+      <h1>Compliance Mapping</h1>
+      
+      <p>This assessment provides insights relevant to various security frameworks and compliance requirements. The findings can be mapped to common security standards to support compliance initiatives.</p>
+      
+      <h3>OWASP Top 10 2021 Mapping</h3>
+      <table>
+        <thead>
+          <tr><th>Finding</th><th>OWASP Category</th><th>Description</th></tr>
+        </thead>
+        <tbody>
+          
+              <tr>
+                <td>No OWASP Top 10 mappings</td>
+                <td>-</td>
+                <td>No critical vulnerabilities detected</td>
+              </tr>
+            
+        </tbody>
+      </table>
+      
+      <div class="page-number">15</div>
+    </div>
+
+    <!-- P) Disclaimer & Assumptions -->
+    <div class="page" id="disclaimer">
+      <h1>Disclaimer & Assumptions</h1>
+      
+      <div class="disclaimer-box">
+        <h3>Important Disclaimers</h3>
+        <ul>
+          <li>Findings reflect the environment at the time of assessment and selected policies/plugins.</li>
+          <li>Some high-risk tests that could cause disruption were avoided.</li>
+          <li>Mitigations should be implemented with backups/rollback planning.</li>
+          <li>New vulnerabilities may emerge after the assessment date.</li>
+          <li>This report is for internal use and should not be distributed without authorization.</li>
+        </ul>
+      </div>
+      
+      <h3>Assessment Assumptions</h3>
+      <ul>
+        <li>The assessment was conducted with appropriate authorization</li>
+        <li>All findings are based on passive reconnaissance techniques</li>
+        <li>No active exploitation or destructive testing was performed</li>
+        <li>Results represent a point-in-time assessment</li>
+        <li>All data collection complies with PDPA requirements</li>
+        <li>No personal data beyond publicly available information was collected</li>
+      </ul>
+      
+      <h3>PDPA Compliance Statement</h3>
+      <div class="disclaimer-box" style="background: #e8f5e8; border-color: #4caf50;">
+        <h3 style="color: #2e7d32;">Data Protection Compliance</h3>
+        <p style="color: #2e7d32;">This security assessment has been conducted in full compliance with the Personal Data Protection Act (PDPA). All data collection, processing, and retention practices adhere to PDPA requirements, including:</p>
+        <ul style="color: #2e7d32;">
+          <li>Data minimization and purpose limitation principles</li>
+          <li>Appropriate legal basis for data processing</li>
+          <li>Secure data handling and storage practices</li>
+          <li>Individual rights protection and access procedures</li>
+          <li>Data breach notification and response procedures</li>
+          <li>Regular compliance monitoring and audit processes</li>
+        </ul>
+        <p style="color: #2e7d32;"><strong>Data Protection Officer:</strong> <email> | <phone></p>
+      </div>
+      
+      <div class="page-number">16</div>
+    </div>
+
+    <!-- Q) Conclusion & Contact -->
+    <div class="page" id="conclusion">
+      <h1>Conclusion & Contact</h1>
+      
+      <p>This vulnerability assessment did not identify any security vulnerabilities, indicating good security practices are in place.</p>
+      
+      <p>Continue to maintain current security practices and conduct regular assessments.</p>
+      
+      <p>Regular security assessments and continuous monitoring are recommended to maintain a strong security posture and identify new vulnerabilities as they emerge.</p>
+      
+      <h3>Contact Information</h3>
+      <p>For questions regarding this report or to schedule follow-up assessments, please contact:</p>
+      <ul>
+        <li><strong>Security Team:</strong> security@organization.com</li>
+        <li><strong>Technical Support:</strong> support@organization.com</li>
+        <li><strong>Emergency Contact:</strong> <phone></li>
+      </ul>
+      
+      <div class="footer">
+        <p><strong>Confidential — google.com — September 8, 2025</strong></p>
+        <p>Privacy Annex Version: 1.0 | Jurisdiction: SG/MY/TH/IN</p>
+      </div>
+      
+      <div class="page-number">17</div>
+    </div>
+  </div>
+</body>
+</html>
